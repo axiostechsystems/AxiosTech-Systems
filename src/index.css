@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-300 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-white;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-max {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 bg-clip-text text-transparent;
+  }
+
+  .text-display {
+    @apply font-display font-bold tracking-tight text-white;
+  }
+
+  /* Card premium: borda em gradiente + brilho interno sutil */
+  .glass-card {
+    @apply relative rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.015] shadow-inner-top backdrop-blur-xl;
+  }
+
+  .hairline {
+    @apply h-px w-full border-0 bg-gradient-to-r from-transparent via-white/15 to-transparent;
+  }
+
+  /* CTA primário: bloco sólido, gradiente com profundidade e brilho que varre */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-glow ring-1 ring-inset ring-white/20 transition-[transform,box-shadow] duration-300 hover:shadow-[0_14px_46px_-10px_rgba(47,128,255,0.7)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300 active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* CTA de navegação: contorno nítido, cantos suaves e leve preenchimento */
+  .btn-nav {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-brand-400/55 bg-brand-500/20 px-5 py-2.5 text-[13px] font-semibold tracking-wide text-white shadow-[0_0_24px_-10px_rgba(47,128,255,0.5)] transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-400/85 hover:bg-brand-500/35 hover:shadow-[0_10px_30px_-10px_rgba(47,128,255,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300;
+  }
+
+  /* CTA secundário (ghost): mesmo formato quadrado para parear com o primário */
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300 active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* Brilho diagonal que varre os CTAs sólidos no hover */
+  .btn-primary::before,
+  .btn-nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transform: translateX(-220%) skewX(-16deg);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::before,
+  .btn-nav:hover::before {
+    transform: translateX(420%) skewX(-16deg);
+  }
+
+  /* Kicker editorial: linha de acento + rotulo (sem pilula) */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-300;
+  }
+
+  .section-eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-gradient-to-r from-brand-400/70 to-transparent;
+  }
+
+  /* Onda de clique nos CTAs primarios (animada via Anime.js) */
+  .cta-ripple {
+    @apply pointer-events-none absolute rounded-full bg-white/60;
+    transform: scale(0);
+  }
+
+  /* Vinheta cinematografica nas bordas da tela */
+  .vignette::after {
+    content: "";
+    @apply pointer-events-none fixed inset-0 z-[1];
+    box-shadow: inset 0 0 200px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@layer utilities {
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .perspective {
+    perspective: 1000px;
+  }
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

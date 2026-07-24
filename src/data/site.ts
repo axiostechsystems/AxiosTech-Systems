@@ -1,0 +1,285 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Globe,
+  ShoppingCart,
+  CalendarClock,
+  Code2,
+  MessageSquare,
+  Target,
+  CheckCircle2,
+  Send,
+  ShieldCheck,
+  TrendingUp,
+  Layers,
+  Gauge,
+  Compass,
+  HeartHandshake,
+} from "lucide-react";
+
+export const company = {
+  name: "AxiosTech Systems",
+  tagline: "Sua marca no digital de forma profissional e inteligente.",
+  subtitle:
+    "Desenvolvemos sites, sistemas e softwares sob medida que transformam a presença digital do seu negócio em resultado real.",
+  phoneDisplay: "(11) 98630-4248",
+  phoneRaw: "5511986304248",
+  email: "axiostechsystems@gmail.com",
+  location: "São Paulo, SP - Brasil",
+  year: new Date().getFullYear(),
+} as const;
+
+const whatsappMessage = encodeURIComponent(
+  "Olá! Vim pelo site e gostaria de solicitar um orçamento para o meu projeto digital."
+);
+
+export const links = {
+  whatsapp: `https://wa.me/${company.phoneRaw}?text=${whatsappMessage}`,
+  email: `mailto:${company.email}`,
+  phone: `tel:+${company.phoneRaw}`,
+} as const;
+
+/** Copy do Hero fullscreen */
+export const hero = {
+  eyebrow: "Software sob medida",
+  lines: ["Sites, sistemas e softwares", "sob medida."],
+  subtitle: company.subtitle,
+  trust: "Resposta em até 24h · Sem compromisso",
+} as const;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export const navItems: NavItem[] = [
+  { label: "O que fazemos", href: "#servicos" },
+  { label: "Quem somos", href: "#sobre" },
+  { label: "Trabalhos", href: "#trabalhos" },
+  { label: "Contato", href: "#contato" },
+];
+
+export interface Service {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  features: string[];
+}
+
+export const services: Service[] = [
+  {
+    icon: Globe,
+    title: "Sites e Landing Pages",
+    description:
+      "Presença digital profissional e páginas de alta conversão, sob medida para transmitir credibilidade e gerar resultados.",
+    features: ["Design personalizado", "Otimizadas para conversão", "SEO e performance"],
+  },
+  {
+    icon: ShoppingCart,
+    title: "E-commerce",
+    description:
+      "Lojas online completas para vender com segurança, integração de pagamento e experiência de compra fluida.",
+    features: ["Catálogo e checkout", "Pagamentos e fretes", "Painel de gestão"],
+  },
+  {
+    icon: CalendarClock,
+    title: "Sistemas de Gestão",
+    description:
+      "Agendamento, CRM, painéis administrativos e sistemas web sob medida para o fluxo real do seu negócio.",
+    features: ["Agendamento online", "Automação de processos", "Acesso sob medida"],
+  },
+  {
+    icon: Code2,
+    title: "Software sob Demanda",
+    description:
+      "Desenvolvemos qualquer tipo de software que a sua operação precisar, do zero, alinhado ao seu processo.",
+    features: ["Escopo sob medida", "Tecnologia moderna", "Evolução contínua"],
+  },
+];
+
+export interface ProcessStep {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export const processSteps: ProcessStep[] = [
+  {
+    icon: MessageSquare,
+    title: "Contato inicial",
+    description: "Conversamos para entender o seu negócio e seus objetivos.",
+  },
+  {
+    icon: Target,
+    title: "Entendimento da necessidade",
+    description: "Mapeamos seus objetivos, público e requisitos do projeto.",
+  },
+  {
+    icon: Code2,
+    title: "Desenvolvimento",
+    description: "Criamos sua solução com tecnologia moderna e performática.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Aprovação",
+    description: "Você valida e aprova cada detalhe do projeto.",
+  },
+  {
+    icon: Send,
+    title: "Publicação",
+    description: "Sua solução vai ao ar e começa a gerar resultados.",
+  },
+];
+
+/** Seção "Quem somos" */
+export interface Value {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export const about = {
+  eyebrow: "Quem somos",
+  title: "Tecnologia com propósito, feita para o seu negócio crescer",
+  lead: "A AxiosTech Systems é um estúdio de desenvolvimento focado em transformar necessidades reais em soluções digitais sob medida. Unimos engenharia de software, design e estratégia para entregar produtos que funcionam de verdade.",
+  paragraph:
+    "Trabalhamos lado a lado com cada cliente, do primeiro contato à publicação, com comunicação clara e sem complicação técnica. Nosso compromisso é com o resultado: presença digital que gera credibilidade e vendas.",
+  values: [
+    {
+      icon: Compass,
+      title: "Estratégia antes do código",
+      description:
+        "Entendemos o seu objetivo primeiro. Cada decisão técnica serve a um propósito de negócio.",
+    },
+    {
+      icon: Gauge,
+      title: "Performance e qualidade",
+      description:
+        "Soluções rápidas, seguras e escaláveis, construídas com tecnologia moderna.",
+    },
+    {
+      icon: HeartHandshake,
+      title: "Parceria de verdade",
+      description:
+        "Transparência, prazos honestos e acompanhamento contínuo depois da entrega.",
+    },
+  ] satisfies Value[],
+} as const;
+
+export const stats = [
+  { value: "+30", label: "Projetos entregues" },
+  { value: "100%", label: "Foco em resultados" },
+  { value: "24/7", label: "Soluções no ar" },
+  { value: "24h", label: "Tempo de resposta" },
+] as const;
+
+/** Seção "Últimos trabalhos" (placeholder — trocar por cases reais) */
+export interface Project {
+  title: string;
+  segment: string;
+  description: string;
+  result: string;
+  image: string;
+  tags: string[];
+}
+
+export const projects: Project[] = [
+  {
+    title: "Studio Bloom",
+    segment: "Sistema de Agendamento",
+    description:
+      "Sistema de agendamento online para salão de beleza, com vitrine institucional, escolha de serviços e marcação de horário em poucos cliques.",
+    result: "Agenda 100% digital",
+    image: "/work/project-studio-bloom.png",
+    tags: ["Agendamento", "Salão de beleza", "Site + Sistema"],
+  },
+  {
+    title: "Dom Giovanni",
+    segment: "Landing Page",
+    description:
+      "Landing page do restaurante Dom Giovanni, cozinha italiana focada em uma experiência gastronômica autêntica. Apresenta o restaurante, pratos, diferenciais, ambiente e contato para convidar o visitante a conhecer o sabor da culinária italiana.",
+    result: "Experiência italiana",
+    image: "/work/project-dom-giovanni.png",
+    tags: ["Restaurante", "Landing Page", "Reserva"],
+  },
+  {
+    title: "Nimbus Analytics",
+    segment: "Sistema de Gestão",
+    description:
+      "Painel administrativo com dashboards em tempo real e automação de relatórios para uma operação SaaS.",
+    result: "-40% no tempo de análise",
+    image: "/work/project-dashboard.png",
+    tags: ["Dashboard", "Web App", "Automação"],
+  },
+  {
+    title: "Vitha Store",
+    segment: "E-commerce",
+    description:
+      "Loja online completa com checkout otimizado, integração de pagamentos e painel de gestão de pedidos.",
+    result: "+65% em conversão",
+    image: "/work/project-ecommerce.png",
+    tags: ["E-commerce", "Pagamentos", "UX"],
+  },
+  {
+    title: "Studio Aurora",
+    segment: "Site Institucional",
+    description:
+      "Site institucional com agendamento online integrado para um estúdio de serviços por hora marcada.",
+    result: "+120% em leads",
+    image: "/work/project-institutional.png",
+    tags: ["Site", "Agendamento", "SEO"],
+  },
+  {
+    title: "FitFlow",
+    segment: "Aplicativo Web",
+    description:
+      "Plataforma de acompanhamento de treinos com área do aluno, planos e notificações automáticas.",
+    result: "4.9/5 de satisfação",
+    image: "/work/project-app.png",
+    tags: ["App Web", "Área do cliente", "Mobile-first"],
+  },
+];
+
+/** Seção de pitch de vendas */
+export interface PitchReason {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export const pitch = {
+  eyebrow: "O ponto de virada",
+  title: "Cada dia sem presença digital profissional é cliente entregue à concorrência.",
+  subtitle:
+    "Enquanto você depende só das redes sociais, seus concorrentes fecham negócios com um site que trabalha 24 horas por dia. Vamos mudar isso.",
+  reasons: [
+    {
+      icon: ShieldCheck,
+      title: "Credibilidade imediata",
+      description:
+        "Um domínio e uma identidade próprios que transmitem confiança no primeiro clique.",
+    },
+    {
+      icon: TrendingUp,
+      title: "Feito para converter",
+      description:
+        "Cada seção é estruturada para transformar visitantes em clientes reais.",
+    },
+    {
+      icon: Layers,
+      title: "Solução completa",
+      description: "Do desenvolvimento à publicação, com ou sem gestão contínua.",
+    },
+  ] satisfies PitchReason[],
+  ctaLabel: "Quero começar meu projeto",
+} as const;
+
+export interface FooterServiceLink {
+  label: string;
+}
+
+export const footerServices: FooterServiceLink[] = [
+  { label: "Sites e Landing Pages" },
+  { label: "E-commerce" },
+  { label: "Sistemas de Gestão" },
+  { label: "Software sob Demanda" },
+];
