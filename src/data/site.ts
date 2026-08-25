@@ -4,6 +4,7 @@ import {
   ShoppingCart,
   CalendarClock,
   Code2,
+  Wrench,
   MessageSquare,
   Target,
   CheckCircle2,
@@ -21,8 +22,8 @@ export const company = {
   tagline: "Sua marca no digital de forma profissional e inteligente.",
   subtitle:
     "Desenvolvemos sites, sistemas e softwares sob medida que transformam a presença digital do seu negócio em resultado real.",
-  phoneDisplay: "(11) 98630-4248",
-  phoneRaw: "5511986304248",
+  phoneDisplay: "(11) 98784-6547",
+  phoneRaw: "5511987846547",
   email: "axiostechsystems@gmail.com",
   location: "São Paulo, SP - Brasil",
   year: new Date().getFullYear(),
@@ -40,9 +41,16 @@ export const links = {
 
 /** Copy do Hero fullscreen */
 export const hero = {
-  eyebrow: "Software sob medida",
-  lines: ["Sites, sistemas e softwares", "sob medida."],
-  subtitle: company.subtitle,
+  lines: ["Soluções digitais na", "velocidade do seu negócio."],
+  mobileLines: ["Soluções digitais", "na velocidade do seu negócio."],
+  subtitleLines: [
+    "Desenvolvemos sites, sistemas e softwares sob medida",
+    "que transformam a presença digital do seu negócio em resultado real.",
+  ],
+  mobileSubtitleLines: [
+    "Sites, sistemas e softwares sob medida",
+    "que transformam sua presença digital em resultado real.",
+  ],
   trust: "Resposta em até 24h · Sem compromisso",
 } as const;
 
@@ -54,7 +62,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: "O que fazemos", href: "#servicos" },
   { label: "Quem somos", href: "#sobre" },
-  { label: "Trabalhos", href: "#trabalhos" },
+  // { label: "Trabalhos", href: "#trabalhos" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -93,6 +101,13 @@ export const services: Service[] = [
     description:
       "Desenvolvemos qualquer tipo de software que a sua operação precisar, do zero, alinhado ao seu processo.",
     features: ["Escopo sob medida", "Tecnologia moderna", "Evolução contínua"],
+  },
+  {
+    icon: Wrench,
+    title: "Manutenção",
+    description:
+      "Cuidamos do seu site ou sistema depois da entrega, com atualizações, correções e monitoramento para tudo funcionar sem surpresas.",
+    features: ["Suporte técnico", "Atualizações e segurança", "Ajustes e melhorias"],
   },
 ];
 
@@ -140,7 +155,7 @@ export interface Value {
 export const about = {
   eyebrow: "Quem somos",
   title: "Tecnologia com propósito, feita para o seu negócio crescer",
-  lead: "A AxiosTech Systems é um estúdio de desenvolvimento focado em transformar necessidades reais em soluções digitais sob medida. Unimos engenharia de software, design e estratégia para entregar produtos que funcionam de verdade.",
+  lead: "A AxiosTech Systems é uma empresa de desenvolvimento focado em transformar necessidades reais em soluções digitais sob medida. Unimos engenharia de software, design e estratégia para entregar produtos que funcionam de verdade.",
   paragraph:
     "Trabalhamos lado a lado com cada cliente, do primeiro contato à publicação, com comunicação clara e sem complicação técnica. Nosso compromisso é com o resultado: presença digital que gera credibilidade e vendas.",
   values: [
@@ -164,13 +179,6 @@ export const about = {
     },
   ] satisfies Value[],
 } as const;
-
-export const stats = [
-  { value: "+30", label: "Projetos entregues" },
-  { value: "100%", label: "Foco em resultados" },
-  { value: "24/7", label: "Soluções no ar" },
-  { value: "24h", label: "Tempo de resposta" },
-] as const;
 
 /** Seção "Últimos trabalhos" (placeholder — trocar por cases reais) */
 export interface Project {
@@ -282,4 +290,5 @@ export const footerServices: FooterServiceLink[] = [
   { label: "E-commerce" },
   { label: "Sistemas de Gestão" },
   { label: "Software sob Demanda" },
+  { label: "Manutenção" },
 ];

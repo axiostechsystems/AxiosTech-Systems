@@ -1,17 +1,15 @@
+# Dependencies
 node_modules
+
+# Build output
 dist
 dist-ssr
-*.local
+
+# Environment
 .env
 .env.*
 !.env.example
-
-# Editor / OS
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-Thumbs.db
+*.local
 
 # Logs
 npm-debug.log*
@@ -19,8 +17,28 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Build artifacts
+# TypeScript / Vite artifacts (gerados localmente)
 *.tsbuildinfo
 vite.config.js
 vite.config.d.ts
 
+# Editor / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Cursor / IA / tooling local (não versionar)
+.cursor/
+.cursorrules
+.agents/
+AGENTS.md
+**/skills/
+**/.skills/
+
+# Assets temporários do editor (uploads locais)
+assets/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -18,7 +18,7 @@ export function MagneticButton({
   className,
   external,
   onClick,
-  strength = 0.4,
+  strength = 0.25,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const isTouch = useIsTouch();
@@ -31,14 +31,21 @@ export function MagneticButton({
     gsap.to(ref.current, {
       x: x * strength,
       y: y * strength,
-      duration: 0.4,
-      ease: "power3.out",
+      duration: 0.35,
+      ease: "power2.out",
+      overwrite: "auto",
     });
   };
 
   const handleLeave = () => {
     if (!ref.current) return;
-    gsap.to(ref.current, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
+    gsap.to(ref.current, {
+      x: 0,
+      y: 0,
+      duration: 0.55,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
   };
 
   return (

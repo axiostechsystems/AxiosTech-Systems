@@ -12,7 +12,6 @@ function prefersReducedMotion() {
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const eyebrowRef = useRef<HTMLSpanElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
@@ -26,7 +25,6 @@ export function Hero() {
     () => {
       const words = gsap.utils.toArray<HTMLElement>(".hero-word");
       const secondary = [
-        eyebrowRef.current,
         subtitleRef.current,
         ctasRef.current,
         trustRef.current,
@@ -124,8 +122,7 @@ export function Hero() {
           },
           "-=0.2"
         )
-        .to(eyebrowRef.current, { opacity: 1, y: 0, duration: 0.5 }, "-=0.4")
-        .to(subtitleRef.current, { opacity: 1, y: 0, duration: 0.5 }, "-=0.25")
+        .to(subtitleRef.current, { opacity: 1, y: 0, duration: 0.5 }, "-=0.4")
         .to(ctasRef.current, { opacity: 1, y: 0, duration: 0.5 }, "-=0.35")
         .to(trustRef.current, { opacity: 1, y: 0, duration: 0.45 }, "-=0.25")
         .to(indicator, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.3");
@@ -162,56 +159,80 @@ export function Hero() {
 
       <div
         ref={contentRef}
-        className="container-wide relative z-10 w-full pb-24 pt-28 sm:pb-28 sm:pt-32"
+        className="relative z-10 flex w-full justify-center px-4 pb-20 pt-24 sm:container-wide sm:pb-28 sm:pt-32"
       >
-        <div className="max-w-2xl text-left [text-shadow:0_2px_28px_rgba(0,0,0,0.55)] lg:max-w-xl">
-          <span
-            ref={eyebrowRef}
-            className="section-eyebrow mb-6 [text-shadow:none]"
-          >
-            {hero.eyebrow}
-          </span>
+        <div className="flex w-full flex-col items-center gap-8 text-center [text-shadow:0_2px_28px_rgba(0,0,0,0.55)] sm:max-w-2xl sm:gap-9 lg:max-w-4xl lg:gap-10">
           <h1
             ref={titleRef}
-            className="text-display text-4xl leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+            className="text-display w-full text-[2.125rem] font-bold leading-[1.14] tracking-[-0.02em] text-white sm:text-[2.35rem] sm:leading-[1.12] sm:tracking-tight md:text-5xl lg:text-[clamp(2.75rem,4vw,4.25rem)] lg:leading-[1.05] lg:tracking-normal"
           >
-            {hero.lines.map((line) => (
-              <span key={line} className="block overflow-hidden py-[0.08em]">
-                {line.split(" ").map((word) => (
-                  <span
-                    key={`${line}-${word}`}
-                    className="hero-word mr-[0.28em] inline-block last:mr-0"
-                  >
-                    {word}
-                  </span>
-                ))}
+            {hero.lines.map((line, index) => (
+              <span
+                key={line}
+                className={`block overflow-hidden py-[0.04em] sm:py-[0.06em] lg:py-[0.08em] ${
+                  index === 1 ? "lg:whitespace-nowrap" : ""
+                }`}
+              >
+                <span className="lg:hidden">
+                  {hero.mobileLines[index].split(" ").map((word) => (
+                    <span
+                      key={`m-${index}-${word}`}
+                      className="hero-word mr-[0.14em] inline-block last:mr-0 sm:mr-[0.22em]"
+                    >
+                      {word}
+                    </span>
+                  ))}
+                </span>
+                <span className="hidden lg:inline">
+                  {line.split(" ").map((word) => (
+                    <span
+                      key={`d-${line}-${word}`}
+                      className="hero-word mr-[0.28em] inline-block last:mr-0"
+                    >
+                      {word}
+                    </span>
+                  ))}
+                </span>
               </span>
             ))}
           </h1>
 
           <p
             ref={subtitleRef}
-            className="mt-7 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg"
+            className="w-full text-[1.0625rem] font-normal leading-[1.6] text-slate-300 sm:max-w-2xl sm:text-base sm:leading-relaxed sm:text-slate-200 lg:max-w-3xl lg:text-lg"
           >
-            {hero.subtitle}
+            <span className="lg:hidden">
+              {hero.mobileSubtitleLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </span>
+            <span className="hidden lg:block">
+              {hero.subtitleLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </span>
           </p>
 
           <div
             ref={ctasRef}
-            className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5"
+            className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <a
               href={links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-primary w-full px-6 py-3 text-sm sm:w-auto sm:px-7 sm:py-3.5"
               onPointerDown={spawnRipple}
             >
               Solicitar orçamento
             </a>
             <a
               href="#servicos"
-              className="btn-ghost group"
+              className="btn-ghost group w-full px-6 py-3 text-sm sm:w-auto sm:px-7 sm:py-3.5"
             >
               Ver serviços
               <ArrowRight
@@ -223,7 +244,7 @@ export function Hero() {
 
           <p
             ref={trustRef}
-            className="mt-5 text-xs tracking-wide text-slate-300 sm:text-[13px]"
+            className="text-xs tracking-[0.05em] text-slate-500 sm:text-slate-400 lg:text-[13px]"
           >
             {hero.trust}
           </p>

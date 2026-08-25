@@ -74,6 +74,21 @@ export function Navbar() {
     });
   }, [activeHref]);
 
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.classList.add("overflow-hidden");
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.documentElement.classList.remove("overflow-hidden");
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const handleAnchor =
     (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
       if (!href.startsWith("#")) return;
@@ -95,10 +110,16 @@ export function Navbar() {
         <a
           href="#top"
           onClick={handleAnchor("#top")}
-          className="font-display text-lg font-bold tracking-tight text-white transition-opacity hover:opacity-90"
+          className="inline-flex items-center transition-opacity hover:opacity-90"
           aria-label={company.name}
         >
-          AxiosTech <span className="text-brand-400">Systems</span>
+          <img
+            src="/logo-axiostech-systems.png"
+            alt={company.name}
+            className="h-6 w-auto sm:h-7"
+            width={103}
+            height={28}
+          />
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -140,47 +161,83 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-white md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/5 md:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
         >
           {open ? (
-            <AnimatedIcon key="close" icon={X} size={20} drawOnView={false} />
+            <AnimatedIcon key="close" icon={X} size={22} drawOnView={false} />
           ) : (
-            <AnimatedIcon key="open" icon={Menu} size={20} drawOnView={false} />
+            <AnimatedIcon key="open" icon={Menu} size={22} drawOnView={false} />
           )}
         </button>
       </nav>
 
-      {open && (
-        <div className="border-t border-white/10 bg-ink-950/95 backdrop-blur-xl md:hidden">
-          <ul className="container-wide flex flex-col gap-1 py-4">
+      <div
+        className={`fixed inset-0 z-[55] bg-ink-950/70 backdrop-blur-sm transition-opacity duration-500 md:hidden ${
+          open
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setOpen(false)}
+        aria-hidden={!open}
+      />
+
+      <aside
+        id="mobile-nav"
+        aria-hidden={!open}
+        className={`fixed inset-y-0 right-0 z-[60] flex w-[min(76vw,14.5rem)] flex-col border-l border-white/10 bg-gradient-to-b from-ink-900/98 to-ink-950/98 shadow-[-28px_0_90px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-end px-4 pb-1 pt-4">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+            aria-label="Fechar menu"
+          >
+            <X size={20} strokeWidth={2} />
+          </button>
+        </div>
+
+        <nav className="flex flex-1 flex-col px-3 pb-6 pt-2">
+          <ul className="space-y-0.5">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={handleAnchor(item.href)}
-                  className="block rounded-md px-3 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+                  aria-current={activeHref === item.href ? "true" : undefined}
+                  className={`block rounded-lg px-3 py-3 text-sm font-medium tracking-wide transition-all duration-300 ${
+                    activeHref === item.href
+                      ? "bg-brand-500/15 text-white ring-1 ring-brand-400/30"
+                      : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
+                  }`}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
-            <li className="mt-2 px-1">
-              <a
-                href={links.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="btn-nav w-full"
-              >
-                Solicitar orçamento
-                <ArrowUpRight size={15} strokeWidth={2.25} />
-              </a>
-            </li>
           </ul>
-        </div>
-      )}
+
+          <div className="mt-auto space-y-3 border-t border-white/10 pt-5">
+            <p className="px-1 text-[11px] leading-relaxed text-slate-500">
+              {company.tagline}
+            </p>
+            <a
+              href={links.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="btn-nav w-full px-4 py-2.5 text-xs"
+            >
+              Solicitar orçamento
+              <ArrowUpRight size={15} strokeWidth={2.25} />
+            </a>
+          </div>
+        </nav>
+      </aside>
     </header>
   );
 }

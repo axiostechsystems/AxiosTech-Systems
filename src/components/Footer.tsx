@@ -11,15 +11,16 @@ export function Footer() {
       <div className="container-wide py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 font-display font-black text-white">
-                A
-              </span>
-              <span className="font-display text-lg font-bold text-white">
-                AxiosTech <span className="text-brand-400">Systems</span>
-              </span>
+            <div className="flex min-h-[1.25rem] items-center">
+              <img
+                src="/logo-axiostech-systems.png"
+                alt={company.name}
+                className="h-5 w-auto opacity-90 sm:h-6"
+                width={89}
+                height={24}
+              />
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            <p className="mt-5 text-sm leading-relaxed text-slate-400">
               Desenvolvemos soluções digitais sob demanda, do site ao sistema de
               gestão, para o dia a dia do seu negócio.
             </p>

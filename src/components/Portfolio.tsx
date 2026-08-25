@@ -115,10 +115,10 @@ export function Portfolio() {
                   key={project.title}
                   onMouseEnter={handleProjectEnter}
                   onMouseLeave={handleProjectLeave}
-                  className="project-panel group relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-white/10 transition-[box-shadow,ring-color] duration-500 hover:ring-brand-400/45 hover:shadow-[0_24px_60px_-28px_rgba(47,128,255,0.45)] lg:aspect-auto lg:h-[min(calc(100svh-8rem),620px)] lg:w-[min(780px,82vw)] lg:flex-shrink-0"
+                  className="project-panel group relative flex flex-col overflow-hidden rounded-2xl bg-ink-900/80 ring-1 ring-white/10 transition-[box-shadow,ring-color] duration-500 hover:ring-brand-400/45 hover:shadow-[0_24px_60px_-28px_rgba(47,128,255,0.45)] lg:block lg:h-[min(calc(100svh-8rem),620px)] lg:w-[min(780px,82vw)] lg:flex-shrink-0 lg:bg-transparent"
                 >
-                  {/* Imagem em área total do card */}
-                  <div className="project-media absolute inset-0 overflow-hidden">
+                  {/* Mobile/tablet: imagem no topo · Desktop: full-bleed */}
+                  <div className="project-media relative aspect-[16/10] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
                     <img
                       src={project.image}
                       alt={`Prévia do projeto ${project.title} — ${project.segment}`}
@@ -126,18 +126,18 @@ export function Portfolio() {
                       className="h-full w-full scale-110 object-cover object-center will-change-transform"
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/25 to-transparent to-50%"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent lg:from-ink-950/92 lg:via-ink-950/35 lg:to-transparent lg:to-55%"
                       aria-hidden
                     />
                   </div>
 
-                  {/* Copy sobre a imagem */}
-                  <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-6 sm:p-8">
+                  {/* Mobile/tablet: texto abaixo da imagem · Desktop: overlay cinematic */}
+                  <div className="relative z-10 flex flex-col gap-3 p-5 sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:gap-3 lg:p-8">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-300">
                       {project.segment}
                     </span>
                     <div className="flex flex-wrap items-end justify-between gap-3">
-                      <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[2rem]">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-[2rem]">
                         {project.title}
                       </h3>
                       <span className="inline-flex items-center rounded-md border border-brand-400/35 bg-brand-500/20 px-3 py-1 text-xs font-semibold text-brand-100 backdrop-blur-sm">

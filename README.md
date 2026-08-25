@@ -35,15 +35,11 @@ npm run build   # gera a build de produção em /dist
 npm run preview # pré-visualiza a build de produção
 ```
 
-## Deploy (Netlify)
+## Deploy (Vercel)
 
-O projeto já inclui `netlify.toml` com:
+Framework Preset: **Vite** · Root Directory: `./` · Build Command: `npm run build` · Output: `dist`
 
-- Comando de build (`npm run build`) e diretório de publicação (`dist`)
-- Redirecionamento SPA
-- Headers de segurança
-
-Basta conectar o repositório ao Netlify — a configuração é detectada automaticamente.
+Conecte o repositório na Vercel — a detecção automática do Vite basta para o deploy.
 
 ## Personalização
 

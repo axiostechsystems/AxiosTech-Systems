@@ -4,12 +4,14 @@ import { SectionHeading } from "./ui/SectionHeading";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { AnimatedIcon } from "./ui/AnimatedIcon";
 import { useStickyHorizontalTravel } from "../hooks/useStickyHorizontalTravel";
+import { useSmoothHorizontalScroll } from "../hooks/useSmoothHorizontalScroll";
 import { services } from "../data/site";
 
 export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
   const runwayRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useStickyHorizontalTravel({
     scope: sectionRef,
@@ -17,6 +19,8 @@ export function Services() {
     trackRef,
     mobilePanelSelector: ".service-panel",
   });
+
+  useSmoothHorizontalScroll(scrollRef, ".service-panel");
 
   return (
     <section ref={sectionRef} id="servicos" className="relative">
@@ -29,16 +33,19 @@ export function Services() {
       </div>
 
       <div ref={runwayRef} className="relative max-lg:h-auto">
-        <div className="flex items-center overflow-x-hidden py-6 lg:sticky lg:top-16 lg:h-[calc(100svh-4rem)] lg:py-0">
-          <div className="container-wide w-full">
+        <div className="py-6 lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh-4rem)] lg:items-center lg:overflow-x-hidden lg:py-0">
+          <div
+            ref={scrollRef}
+            className="w-full max-lg:overflow-x-auto max-lg:overflow-y-visible max-lg:overscroll-x-contain max-lg:[-webkit-overflow-scrolling:touch] max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden lg:container-wide lg:overflow-visible"
+          >
             <div
               ref={trackRef}
-              className="grid gap-6 sm:grid-cols-2 lg:flex lg:flex-nowrap lg:gap-8 will-change-transform"
+              className="flex w-max flex-nowrap gap-4 px-4 will-change-transform max-lg:pb-1 lg:w-full lg:gap-8 lg:px-0"
             >
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className="service-panel lg:w-[min(420px,38vw)] lg:flex-shrink-0 xl:w-[480px]"
+                  className="service-panel w-[min(82vw,20.5rem)] flex-shrink-0 sm:w-[21rem] lg:w-[min(420px,38vw)] xl:w-[480px]"
                 >
                   <SpotlightCard className="glass-card flex h-full flex-col rounded-3xl p-7 transition-colors duration-300 hover:border-brand-500/40 xl:p-8">
                     <div className="flex items-start justify-between">

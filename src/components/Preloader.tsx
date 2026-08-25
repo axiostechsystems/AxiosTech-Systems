@@ -71,7 +71,7 @@ export function Preloader() {
       ease: "inOutQuad",
       onUpdate: () => {
         if (counterRef.current) {
-          counterRef.current.textContent = String(Math.round(progress.n)).padStart(3, "0");
+          counterRef.current.textContent = `${String(Math.round(progress.n)).padStart(3, "0")}%`;
         }
       },
       onComplete: wipe,
@@ -129,7 +129,7 @@ export function Preloader() {
             ref={counterRef}
             className="font-display text-xs font-semibold tabular-nums tracking-[0.2em] text-slate-400"
           >
-            000
+            000%
           </span>
         </div>
       </div>

@@ -1,8 +1,7 @@
 import { Reveal } from "./ui/RevealText";
 import { SectionHeading } from "./ui/SectionHeading";
-import { Counter } from "./ui/Counter";
 import { AnimatedIcon } from "./ui/AnimatedIcon";
-import { about, stats } from "../data/site";
+import { about } from "../data/site";
 
 export function About() {
   return (
@@ -46,25 +45,6 @@ export function About() {
             </Reveal>
           ))}
         </ul>
-
-        <Reveal delay={0.1}>
-          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-ink-900/40 px-6 py-9 text-center"
-              >
-                <Counter
-                  value={stat.value}
-                  className="font-display text-3xl font-bold text-white sm:text-4xl"
-                />
-                <p className="mt-2 text-xs text-slate-400 sm:text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
