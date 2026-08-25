@@ -25,27 +25,56 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Observa as seções para saber qual link está ativo
+  // Scroll-spy: seção ativa = aquela que contém a linha de ativação no viewport
   useEffect(() => {
-    const sections = navItems
-      .map((item) => document.querySelector(item.href))
-      .filter((el): el is Element => el !== null);
+    let ticking = false;
+    const activationRatio = 0.35;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) {
-          setActiveHref(`#${visible.target.id}`);
-        } else if (window.scrollY < window.innerHeight * 0.5) {
-          setActiveHref(null);
+    const updateActiveSection = () => {
+      const line = window.innerHeight * activationRatio;
+      let matched: string | null = null;
+
+      for (const item of navItems) {
+        const el = document.querySelector(item.href);
+        if (!el) continue;
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top <= line && bottom > line) {
+          matched = item.href;
+          break;
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.1, 0.5] }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      }
+
+      if (!matched) {
+        for (const item of navItems) {
+          const el = document.querySelector(item.href);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= line) {
+            matched = item.href;
+          }
+        }
+      }
+
+      if (window.scrollY < 80) {
+        matched = null;
+      }
+
+      setActiveHref(matched);
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateActiveSection);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Indicador deslizante sob o link ativo (Anime.js)

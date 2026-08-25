@@ -1,0 +1,34 @@
+# AxiosTech Systems
+
+> Empresa de desenvolvimento de software em São Paulo, Brasil.
+
+AxiosTech Systems cria sites, landing pages, e-commerces, sistemas de gestão e software sob medida para empresas que querem crescer com presença digital profissional.
+
+## Serviços
+
+- Sites e Landing Pages
+- E-commerce
+- Sistemas de Gestão e Agendamento
+- Software sob Demanda
+- Manutenção de sites e sistemas
+
+## Localização
+
+São Paulo, SP — Brasil. Atendemos clientes em todo o Brasil de forma remota.
+
+## Contato
+
+- WhatsApp: (11) 98784-6547 — https://wa.me/5511987846547
+- E-mail: axiostechsystems@gmail.com
+- Site: https://axiostech-systems.vercel.app/
+
+## Seções do site
+
+- Serviços: https://axiostech-systems.vercel.app/#servicos
+- Quem somos: https://axiostech-systems.vercel.app/#sobre
+- FAQ: https://axiostech-systems.vercel.app/#faq
+- Contato: https://axiostech-systems.vercel.app/#contato
+
+## Orçamentos
+
+Para solicitar orçamento, entre em contato pelo WhatsApp. Resposta em até 24 horas, sem compromisso.

@@ -21,8 +21,9 @@ export function Footer() {
               />
             </div>
             <p className="mt-5 text-sm leading-relaxed text-slate-400">
-              Desenvolvemos soluções digitais sob demanda, do site ao sistema de
-              gestão, para o dia a dia do seu negócio.
+              Empresa de desenvolvimento web em São Paulo. Criamos sites,
+              landing pages, sistemas e software sob medida para empresas em
+              todo o Brasil.
             </p>
           </div>
 

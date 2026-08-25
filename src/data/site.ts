@@ -63,6 +63,7 @@ export const navItems: NavItem[] = [
   { label: "O que fazemos", href: "#servicos" },
   { label: "Quem somos", href: "#sobre" },
   // { label: "Trabalhos", href: "#trabalhos" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -155,9 +156,9 @@ export interface Value {
 export const about = {
   eyebrow: "Quem somos",
   title: "Tecnologia com propósito, feita para o seu negócio crescer",
-  lead: "A AxiosTech Systems é uma empresa de desenvolvimento focado em transformar necessidades reais em soluções digitais sob medida. Unimos engenharia de software, design e estratégia para entregar produtos que funcionam de verdade.",
+  lead: "A AxiosTech Systems é uma empresa de desenvolvimento de software em São Paulo, Brasil, focada em transformar necessidades reais em sites, landing pages e sistemas web sob medida. Unimos engenharia, design e estratégia para entregar produtos que funcionam de verdade.",
   paragraph:
-    "Trabalhamos lado a lado com cada cliente, do primeiro contato à publicação, com comunicação clara e sem complicação técnica. Nosso compromisso é com o resultado: presença digital que gera credibilidade e vendas.",
+    "Atendemos empresas em todo o Brasil, com base em São Paulo. Trabalhamos lado a lado com cada cliente, do primeiro contato à publicação, com comunicação clara e sem complicação técnica. Nosso compromisso é com o resultado: presença digital que gera credibilidade e vendas.",
   values: [
     {
       icon: Compass,
@@ -291,4 +292,54 @@ export const footerServices: FooterServiceLink[] = [
   { label: "Sistemas de Gestão" },
   { label: "Software sob Demanda" },
   { label: "Manutenção" },
+];
+
+/** Seção FAQ — conteúdo citável para Google e IAs */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const faq = {
+  eyebrow: "Perguntas frequentes",
+  title: "Tire suas dúvidas sobre nossos serviços",
+  lead: "Respostas objetivas sobre como a AxiosTech Systems pode ajudar o seu negócio no digital.",
+} as const;
+
+export const faqItems: FaqItem[] = [
+  {
+    question: "O que a AxiosTech Systems faz?",
+    answer:
+      "Somos uma empresa de desenvolvimento de software em São Paulo, Brasil. Criamos sites, landing pages, e-commerces, sistemas de gestão e software sob medida para empresas que querem crescer com presença digital profissional.",
+  },
+  {
+    question: "Quais serviços vocês oferecem?",
+    answer:
+      "Oferecemos desenvolvimento de sites e landing pages, lojas virtuais (e-commerce), sistemas de gestão e agendamento, software sob demanda e manutenção contínua de sites e sistemas após a entrega.",
+  },
+  {
+    question: "Atendem empresas fora de São Paulo?",
+    answer:
+      "Sim. Estamos em São Paulo, SP, mas atendemos clientes em todo o Brasil de forma remota, com comunicação clara em todas as etapas do projeto.",
+  },
+  {
+    question: "Quanto tempo leva para entregar um site?",
+    answer:
+      "O prazo depende do escopo. Landing pages simples podem ficar prontas em poucous dias; sites institucionais e sistemas mais complexos exigem mais tempo. Após entender sua necessidade, apresentamos um cronograma realista.",
+  },
+  {
+    question: "Como solicitar orçamento?",
+    answer:
+      "Entre em contato pelo WhatsApp (11) 98784-6547 ou pelo e-mail axiostechsystems@gmail.com. Respondemos em até 24 horas, sem compromisso.",
+  },
+  {
+    question: "Vocês fazem manutenção após a entrega?",
+    answer:
+      "Sim. Oferecemos planos de manutenção com atualizações, correções, monitoramento e melhorias contínuas para manter seu site ou sistema seguro e funcionando.",
+  },
+  {
+    question: "Quais tecnologias utilizam?",
+    answer:
+      "Trabalhamos com tecnologias web modernas como React, TypeScript, Node.js e bancos de dados atuais. Escolhemos a stack ideal para performance, segurança e escalabilidade de cada projeto.",
+  },
 ];

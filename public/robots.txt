@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# LLM context: https://axiostech-systems.vercel.app/llms.txt
+
+Sitemap: https://axiostech-systems.vercel.app/sitemap.xml
